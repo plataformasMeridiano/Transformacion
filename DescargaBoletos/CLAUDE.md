@@ -28,6 +28,7 @@ Descargar comprobantes PDF (boletos) de **cauciones y pases** de múltiples ALYC
 | Criteria | sistemaB | `alyc_sistemaB.py` | |
 | BACS | sistemaB | `alyc_sistemaB.py` | Solo Pases |
 | DA Valores | sistemaB | `alyc_sistemaB.py` | Solo MeridianoNorte; URL: `https://clientes.davalores.com.ar/VBHome/login.html#!/login`; creds: `${DA_VALORES_USUARIO}` / `${DA_VALORES_PASSWORD}` |
+| Greenfield | sistemaB | `alyc_sistemaB.py` | **Alta 2026-11-30.** Mismo portal VBHome que ADCAP/DA Valores (`clientes.greenfieldcm.com`). Solo Pases y Cauciones; creds `${GREENFIELD_USUARIO}` / `${GREENFIELD_PASSWORD}`. **Aún no está en el Zap ni en `FOLDER_TO_JIRA`**: descarga y sube a Drive/Supabase pero no genera issues en Jira ni lo verifica el control. `ignorar_codes` copiado de DA Valores, a ajustar con los códigos reales de Greenfield tras la primera corrida |
 | WIN | sistemaG | `alyc_sistemaG.py` | **Migró a plataforma Fermi (Auth0)** el 2026-07 — comparte scraper con Dhalmore. Cuentas: MeridianoNorte (64346/50015), Mancia (64347/50016), Pamat (64348/50017). Login por email. `alyc_sistemaC.py` (portal ASP.NET viejo) quedó obsoleto. |
 | ConoSur | sistemaD | `alyc_sistemaD.py` | Dos instancias: cuenta 3003 (MN) y 3087 (Pamat). API vía **proxy del portal** (no `vb-back`), autentica por cookie — ver nota abajo |
 | MaxCapital | sistemaE | `alyc_sistemaE.py` | headless=false; cuentas MN (20759) y Pamat (20774) |

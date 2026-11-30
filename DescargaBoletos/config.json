@@ -192,6 +192,29 @@
       }
     },
     {
+      "nombre": "Greenfield",
+      "sistema": "sistemaB",
+      "activo": true,
+      "url_login": "https://clientes.greenfieldcm.com/VBHome/login.html#!/login",
+      "usuario": "${GREENFIELD_USUARIO}",
+      "contrasena": "${GREENFIELD_PASSWORD}",
+      "opciones": {
+        "tipo_operacion": [
+          "Pases",
+          "Cauciones"
+        ],
+        "ignorar_codes": [
+          "LICOMPRA",
+          "LIVENTA",
+          "FICOMPRA",
+          "FIVENTA",
+          "COMPRAEXT",
+          "VENTAEXT"
+        ],
+        "timeout_ms": 30000
+      }
+    },
+    {
       "nombre": "BACS",
       "sistema": "sistemaB",
       "activo": true,
