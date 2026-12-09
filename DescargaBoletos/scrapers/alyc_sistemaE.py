@@ -19,6 +19,10 @@ _DOWNLOAD_BASE = "https://home.max.capital/backend/api/v1/files/receipts/pdf"
 _HOME_URL      = "https://home.max.capital/"
 _PROFILE_DIR   = Path(__file__).parent.parent / "browser_profiles" / "maxcapital"
 _CHROME_PATH   = "/usr/bin/google-chrome-stable"
+# Keycloak de Max renombró los campos del login: hasta el 20/11/2026 eran #usernameLoginWeb /
+# #passwordLoginWeb; desde entonces son #username / #password. Se aceptan los dos formatos.
+_SEL_USUARIO = "#usernameLoginWeb, #username"
+_SEL_CLAVE   = "#passwordLoginWeb, #password"
 _LOGIN_INTENTOS = 3
 
 # Códigos de operación en el campo "detail"
@@ -189,7 +193,7 @@ class MaxCapitalScraper(BaseScraper):
         logger.info("[%s] Esperando formulario Keycloak", self.nombre)
         for intento in range(1, _LOGIN_INTENTOS + 1):
             try:
-                await page.wait_for_selector("#usernameLoginWeb, input[type='radio']",
+                await page.wait_for_selector(f"{_SEL_USUARIO}, input[type='radio']",
                                              timeout=timeout)
                 break
             except PlaywrightTimeout:
@@ -204,15 +208,15 @@ class MaxCapitalScraper(BaseScraper):
                                self.nombre, bloqueo, intento, _LOGIN_INTENTOS)
                 await page.goto(self.url_login, wait_until="domcontentloaded",
                                 timeout=timeout)
-        if not await page.query_selector("#usernameLoginWeb"):
+        if not await page.query_selector(_SEL_USUARIO):
             logger.info("[%s] Sesión del perfil todavía válida — se omite Keycloak",
                         self.nombre)
             return True
 
         logger.info("[%s] Keycloak URL: %s", self.nombre, page.url)
 
-        await page.fill("#usernameLoginWeb", self.usuario)
-        await page.fill("#passwordLoginWeb", self.contrasena)
+        await page.fill(_SEL_USUARIO, self.usuario)
+        await page.fill(_SEL_CLAVE, self.contrasena)
         await page.click("input[type='submit'], button[type='submit']")
         await page.wait_for_url(lambda u: "sso.max.capital" not in u, timeout=timeout)
         await page.wait_for_timeout(2000)
