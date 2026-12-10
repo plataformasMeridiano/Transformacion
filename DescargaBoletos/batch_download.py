@@ -186,7 +186,12 @@ async def process_alyc_batch(
         async with cls(alyc_cfg, general_cfg) as scraper:
             logger.info("=" * 50)
             logger.info("[%s] Iniciando login", nombre)
-            await scraper.login()
+            # login() devuelve False cuando el portal rechaza las credenciales. Antes se ignoraba el
+            # valor y se informaba "Login OK": un acceso roto parecía un problema de las consultas
+            # (NoLogin) y el scraper seguía golpeando el portal con la sesión inválida. `is False` y
+            # no `not ok`: no todos los scrapers devuelven True al entrar.
+            if await scraper.login() is False:
+                raise RuntimeError("Login fallido: el portal rechazó las credenciales (login() devolvió False)")
             logger.info("[%s] Login OK — procesando %d fechas", nombre, len(fechas))
 
             for fecha in fechas:
